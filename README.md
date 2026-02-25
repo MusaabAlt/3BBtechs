@@ -60,6 +60,8 @@ musaabalt@gmail.com
 
 ## License
 
-No license specified. Ask the project owner for licensing details.
+
+Ask the project owner 
+
 
 Last updated: Feb 25, 2026
