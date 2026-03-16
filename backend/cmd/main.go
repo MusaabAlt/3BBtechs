@@ -50,6 +50,7 @@ func migrateDatabase() {
 	db := config.GetDB()
 	err := db.AutoMigrate(
 		&model.Role{},
+		&model.Post{},
 		&model.User{},
 		&model.UserRole{},
 	)

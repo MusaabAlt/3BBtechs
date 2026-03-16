@@ -4,7 +4,6 @@ import (
 	"errors"
 	"go-admin/internal/config"
 	"go-admin/internal/model"
-	"go-admin/internal/repository"
 	"go-admin/internal/util"
 	"go-admin/internal/viewmodel"
 
@@ -13,14 +12,12 @@ import (
 )
 
 type AuthService struct {
-	userRepo *repository.UserRepository
-	db       *gorm.DB
+	db *gorm.DB
 }
 
 func NewAuthService(db *gorm.DB) *AuthService {
 	return &AuthService{
-		userRepo: repository.NewUserRepository(db),
-		db:       db,
+		db: db,
 	}
 }
 
@@ -32,14 +29,14 @@ func (s *AuthService) Register(req *viewmodel.RegisterRequest) (*viewmodel.AuthR
 		return nil, errors.New("password too short")
 	}
 
-	existingUser, _ := s.userRepo.FindByEmail(req.Email)
-	if existingUser != nil && existingUser.ID != uuid.Nil {
+	var existingUser model.User
+	err := s.db.Where("email = ?", req.Email).First(&existingUser).Error
+	if err == nil && existingUser.ID != uuid.Nil {
 		return nil, errors.New("email exists")
 	}
 
 	var user model.User
-
-	err := s.db.Transaction(func(tx *gorm.DB) error {
+	err = s.db.Transaction(func(tx *gorm.DB) error {
 		user = model.User{Email: req.Email, FullName: req.FullName, IsActive: true}
 		if err := user.SetPassword(req.Password); err != nil {
 			return err
@@ -59,7 +56,8 @@ func (s *AuthService) Register(req *viewmodel.RegisterRequest) (*viewmodel.AuthR
 }
 
 func (s *AuthService) Login(req *viewmodel.LoginRequest) (*viewmodel.AuthResponse, error) {
-	user, err := s.userRepo.FindByEmail(req.Email)
+	var user model.User
+	err := s.db.Where("email = ?", req.Email).First(&user).Error
 	if err != nil {
 		return nil, errors.New("invalid credentials")
 	}
@@ -69,7 +67,7 @@ func (s *AuthService) Login(req *viewmodel.LoginRequest) (*viewmodel.AuthRespons
 	if err := user.ComparePassword(req.Password); err != nil {
 		return nil, errors.New("invalid credentials")
 	}
-	s.userRepo.UpdateLastLogin(user.ID)
+	s.db.Model(&model.User{}).Where("id = ?", user.ID).Update("last_login_at", gorm.Expr("NOW()"))
 	token, _ := util.GenerateJWT(user.ID.String(), user.Email, config.AppConfig.JWTSecret)
 	return &viewmodel.AuthResponse{
 		Token: token,

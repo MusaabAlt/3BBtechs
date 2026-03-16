@@ -30,7 +30,7 @@ func LoadConfig() {
 		DBPassword: getEnv("DB_PASSWORD", "Am2502190."),
 		DBName:     getEnv("DB_NAME", "tbb-techs"),
 		JWTSecret:  getEnv("JWT_SECRET", "secret"),
-		Port:       getEnv("PORT", "3000"),
+		Port:       getEnv("PORT", "3001"),
 	}
 }
 

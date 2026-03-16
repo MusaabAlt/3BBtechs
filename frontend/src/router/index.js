@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import BlogListView from '../views/BlogListView.vue'
+import BlogPostView from '../views/BlogPostView.vue'
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,6 +27,16 @@ const router = createRouter({
             path: '/iletisim',
             name: 'iletisim',
             component: () => import('../views/IletisimView.vue'),
+        },
+        {
+            path: '/blog',
+            name: 'blog',
+            component: BlogListView,
+        },
+        {
+            path: '/blog/:slug',
+            name: 'blog-post',
+            component: BlogPostView,
         },
     ],
     scrollBehavior() {

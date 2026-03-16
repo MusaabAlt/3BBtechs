@@ -20,6 +20,7 @@ const isMenuOpen = ref(false)
         <router-link to="/product" class="nav-link">Özellikleri</router-link>
         <router-link to="/about" class="nav-link">Hakkımızda</router-link>
         <router-link to="/iletisim" class="nav-link">İletişim</router-link>
+        <router-link to="/blog" class="nav-link">Blog</router-link>
       </div>
 
       <!-- Mobile Menu Button -->
@@ -59,6 +60,7 @@ const isMenuOpen = ref(false)
           <router-link to="/product" @click="isMenuOpen = false" class="mobile-nav-link">Özellikleri </router-link>
           <router-link to="/about" @click="isMenuOpen = false" class="mobile-nav-link">Hakkımızda</router-link>
           <router-link to="/iletisim" @click="isMenuOpen = false" class="mobile-nav-link">İletişim</router-link>
+          <router-link to="/blog" @click="isMenuOpen = false" class="mobile-nav-link">Blog</router-link>
         </div>
       </Transition>
     </div>
