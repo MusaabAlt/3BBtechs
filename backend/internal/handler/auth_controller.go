@@ -1,23 +1,23 @@
 package handler
 
 import (
-	"go-admin/internal/dto"
 	"go-admin/internal/service"
 	"go-admin/internal/util"
+	"go-admin/internal/viewmodel"
 
 	"github.com/gofiber/fiber/v3"
 )
 
-type AuthHandler struct {
+type AuthController struct {
 	authService *service.AuthService
 }
 
-func NewAuthHandler(authService *service.AuthService) *AuthHandler {
-	return &AuthHandler{authService: authService}
+func NewAuthController(authService *service.AuthService) *AuthController {
+	return &AuthController{authService: authService}
 }
 
-func (h *AuthHandler) Register(c fiber.Ctx) error {
-	var req dto.RegisterRequest
+func (h *AuthController) Register(c fiber.Ctx) error {
+	var req viewmodel.RegisterRequest
 	if err := c.Bind().JSON(&req); err != nil {
 		return util.ValidationErrorResponse(c, "Invalid body")
 	}
@@ -28,8 +28,8 @@ func (h *AuthHandler) Register(c fiber.Ctx) error {
 	return util.SuccessResponse(c, response, "Registered")
 }
 
-func (h *AuthHandler) Login(c fiber.Ctx) error {
-	var req dto.LoginRequest
+func (h *AuthController) Login(c fiber.Ctx) error {
+	var req viewmodel.LoginRequest
 	if err := c.Bind().JSON(&req); err != nil {
 		return util.ValidationErrorResponse(c, "Invalid body")
 	}

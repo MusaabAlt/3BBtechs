@@ -4,7 +4,7 @@ import (
 	"log"
 
 	"go-admin/internal/config"
-	"go-admin/internal/domain"
+	"go-admin/internal/model"
 	"go-admin/internal/router"
 
 	"github.com/gofiber/fiber/v3"
@@ -49,10 +49,9 @@ func customErrorHandler(c fiber.Ctx, err error) error {
 func migrateDatabase() {
 	db := config.GetDB()
 	err := db.AutoMigrate(
-		&domain.Company{},
-		&domain.Role{},
-		&domain.User{},
-		&domain.UserRole{},
+		&model.Role{},
+		&model.User{},
+		&model.UserRole{},
 	)
 	if err != nil {
 		log.Fatal("Failed to migrate database:", err)

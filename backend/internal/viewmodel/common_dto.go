@@ -1,4 +1,4 @@
-package dto
+package viewmodel
 
 type PaginationRequest struct {
 	Page     int `json:"page"`

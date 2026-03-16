@@ -12,13 +12,12 @@ import (
 func SetupRoutes(app *fiber.App) {
 	db := config.GetDB()
 	authService := service.NewAuthService(db)
-	authHandler := handler.NewAuthHandler(authService)
+	authController := handler.NewAuthController(authService)
 
 	api := app.Group("/api/v1")
 	auth := api.Group("/auth")
-	auth.Post("/register", authHandler.Register)
-	auth.Post("/login", authHandler.Login)
+	auth.Post("/register", authController.Register)
+	auth.Post("/login", authController.Login)
 
 	protected := api.Group("", middleware.AuthMiddleware)
-	protected.Use(middleware.CompanyIsolationMiddleware)
 }

@@ -20,7 +20,6 @@ func AuthMiddleware(c fiber.Ctx) error {
 		return util.UnauthorizedResponse(c, "Invalid token")
 	}
 	c.Locals("user_id", claims.UserID)
-	c.Locals("company_id", claims.CompanyID)
 	c.Locals("email", claims.Email)
 	return c.Next()
 }
@@ -31,12 +30,4 @@ func GetUserID(c fiber.Ctx) (uuid.UUID, error) {
 		return uuid.Nil, fiber.NewError(401, "Not authenticated")
 	}
 	return userID, nil
-}
-
-func GetCompanyID(c fiber.Ctx) (uuid.UUID, error) {
-	companyID, ok := c.Locals("company_id").(uuid.UUID)
-	if !ok {
-		return uuid.Nil, fiber.NewError(401, "No company")
-	}
-	return companyID, nil
 }

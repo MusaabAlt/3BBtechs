@@ -8,13 +8,13 @@ import (
 )
 
 type Claims struct {
-	UserID    string `json:"user_id"`
-	CompanyID string `json:"company_id"`
-	Role      string `json:"role"`
+	UserID string `json:"user_id"`
+	Role   string `json:"role"`
+	Email  string `json:"email"`
 	jwt.RegisteredClaims
 }
 
-func GenerateToken(secret, userID, companyID, role string, ttl time.Duration) (string, error) {
+func GenerateToken(userID, email, secret string, ttl time.Duration) (string, error) {
 	if secret == "" {
 		return "", errors.New("JWT secret is empty")
 	}
@@ -22,9 +22,8 @@ func GenerateToken(secret, userID, companyID, role string, ttl time.Duration) (s
 	now := time.Now()
 
 	claims := Claims{
-		UserID:    userID,
-		CompanyID: companyID,
-		Role:      role,
+		UserID: userID,
+		Email:  email,
 		RegisteredClaims: jwt.RegisteredClaims{
 			IssuedAt:  jwt.NewNumericDate(now),
 			ExpiresAt: jwt.NewNumericDate(now.Add(ttl)),
@@ -54,8 +53,8 @@ func ParseToken(secret, tokenString string) (*Claims, error) {
 
 	return claims, nil
 }
-func GenerateJWT(secret, userID, companyID, role string) (string, error) {
-	return GenerateToken(secret, userID, companyID, role, 7*24*time.Hour)
+func GenerateJWT(userID, email, secret string) (string, error) {
+	return GenerateToken(userID, email, secret, 7*24*time.Hour)
 }
 
 func ValidateJWT(secret, tokenString string) (*Claims, error) {
